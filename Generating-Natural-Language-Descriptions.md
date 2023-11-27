@@ -1,5 +1,3 @@
-# Generating Natural Language Descriptions of PDDL Domains
-
 ## Prompts and Examples for Generating the natural language fragments 
 
 ### Initial part of the prompt

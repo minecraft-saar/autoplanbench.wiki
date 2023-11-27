@@ -33,6 +33,8 @@ Output: {?car} is being washed
 
 ### Generating Actions Examples: `--to-text=='simple'`
 
+LLM generates the natural language description of the action only based on the action name and the parameters.
+
 ```
 Original: action: grasp
 parameters: (?obj ?obj2)
@@ -53,6 +55,8 @@ Output: move {chair ?o} from {room ?s} to {room ?d}
 
 
 ### Generating Actions Examples: `--to-text=='extended'`
+
+LLM generates the natural language description of the action based on the action name and the parameters and also based on the NL descriptions of the preconditions and effects.
 
 ```
 Original: action: grasp
@@ -82,9 +86,21 @@ Output: move {chair ?o} from {room ?s} to {room ?d}
 
 ### Generating Actions Examples: `--to-text=='full'`
 
+LLM generates the natural language description of the action based on the action name and the parameters, the NL descriptions of the preconditions and effects and also based on manually provided natural language descriptions.
+
+This requires that each action in the domain.pddl file is annotated with a natural language description. Annotations need to be comments starting with 'NL' followed by the action name and the annotated description separated by ':'. For example:
+````
+;NL pick-up: pick up a block from the table 
+(:action pick-up
+  :parameters (?ob)
+  :precondition (and (clear ?ob) (ontable ?ob) (handempty))
+  :effect (and (holding ?ob) (not (clear ?ob)) (not (ontable ?ob))
+               (not (handempty))))
+```
+
 ```
 Original: action: grasp
-description: grasp a box with an emtpy hand
+description: grasp a box with an empty hand
 parameters: (?obj ?obj2)
 preconditions of grasp: ?obj is a hand and ?obj2 is a box and ?obj is empty and ?obj2 is on the table
 effects of grasp: it becomes true that ?obj2 is being held by ?obj and it is not the case anymore that ?obj is empty and ?obj2 is on the table

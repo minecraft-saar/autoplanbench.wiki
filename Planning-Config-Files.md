@@ -40,6 +40,7 @@
 ```
 
 ### Example Config file for interactive approaches
+```
 {
   "llm_config": {
     "plan": {"model_name": "openai_chat",
@@ -78,3 +79,4 @@
                 "break_limit": 5,
                 "directory": "blocksworld_demo_incremental_1_shot"}
 }
+```

@@ -33,6 +33,24 @@ Overall structure
 ```
 
 **llm_config**
+```
+llm_config: {
+   "plan": {
+      "model_name": str,
+      "model_path": str,
+      "examples_chat": bool,
+      "prompt_file": str,
+      "examples_file": str,
+      "temp": int,
+      "max_tokens": int,
+      "max_history": int,
+      "caching": str|null
+   },
+   "translate": {
+      
+   }
+}
+```
 
 **run_config**
 

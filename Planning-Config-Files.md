@@ -62,10 +62,10 @@ llm_config: {
 ```
 
 **paths**
-* `domain_dir`:
-* `domain_file`:
-* `domain_nl_file`:
-* `instance_dir`:
+* `domain_dir`: path to the directory with all data for that specific domain (or experiment)
+* `domain_file`: optional; path to the .pddl domain file; defaults to [domain_dir]/domain.pddl
+* `domain_nl_file`: optional; path to the .json file with the NL domain encodings, defaults to [domain_dir]/domain_description.json
+* `instance_dir`: optional; path to the folder where (at least) the instances that should be processed are located; defaults to [domain_dir]/INST_FOLDER, where INST_FOLDER is "adapted_instances" and can be set in in utils.paths
 
 **feedback/observations**
 * `positive_feedback`
@@ -75,9 +75,12 @@ llm_config: {
 * `not_finished_feedback`:
 
 **others**
-* `task_nums`: 
-* `planning_approach`
-* `encoding_type`
+* `task_nums`: list with the IDs of all instances from the instance_dir on which planning should be run (if one ID is included several times, the LLM planning will be run several times on that instance as well)
+   * all instance files in the instance_dir need to match the naming scheme: "instance-{ID}.pddl" and only the "ID" part of the file name should be entered in the task_nums list
+* `planning_approach`: 
+* `encoding_type`: 
+    * optional, defaults to "automatic" 
+    * usually set to the default value; can alternatively be set to "planbench" in order to work on the original files from Valmeekam et al. 2023 (due to small required implementation differences) 
 * `log_history`:
 
 ## Example Config Files

@@ -77,14 +77,14 @@ llm_config: {
 This is only important for the incremental approaches as it defines what information is added to the context for the LLM after each action prediction.
 * `positive_feedback`: 
     * (currently) supported values are 'full', 'success', 'next' (more can be added in create_complete_feedback function in planning_classes/planning_games.py 
-    * 'full': provides the full observation returned from environment as feedback if action was executable
-    * 'success': provides 'Done.' as feedback if executable
-    * 'next': provides 'Next.' as feedback if executable
+    * "full": provides the full observation returned from environment as feedback if action was executable
+    * "success": provides "Done." as feedback if executable
+    * "next": provides "Next." as feedback if executable
 * `negative_feedback`: 
     * same options as for `positive_feedback`
-    * 'full': provides the full observation returned from environment as feedback if action was not executable
-    * 'success': provides 'This does not work' as feedback if not executable
-    * 'next': provides 'Next.' as feedback if not executable
+    * "full": provides the full observation returned from environment as feedback if action was not executable
+    * "success": provides "This does not work" as feedback if not executable
+    * "next": provides "Next." as feedback if not executable
 * `subgoal_feedback`: 
     * currently not yet supported (overwrite adapt the update_goal_progress method of the planning game class to enable it)
     * will be empty currently even if set to True
@@ -98,14 +98,16 @@ This is only important for the incremental approaches as it defines what informa
 * `task_nums`: list with the IDs of all instances from the instance_dir on which planning should be run (if one ID is included several times, the LLM planning will be run several times on that instance as well)
    * all instance files in the instance_dir need to match the naming scheme: "instance-{ID}.pddl" and only the "ID" part of the file name should be entered in the task_nums list
 * `planning_approach`: 
+    * currently supported approaches are "basic", "act", "cot", "react", "state_reasoning" 
+    * however, the exact planning approach used (i.e. the implementation) is actually based on the `incremental` and `thought` parameters and the `planning_approach` parameter is primarily used to select the correct version of the few-shot examples 
 * `encoding_type`: 
     * optional, defaults to "automatic" 
     * usually set to the default value; can alternatively be set to "planbench" in order to work on the original files from Valmeekam et al. 2023 (due to small required implementation differences) 
 * `translation_neural`: whether to use the LLM translation model (True) or another, rule based approach (False); 
     * rule based approach is not implemented currently; needs to overwrite text_to_plan method of the planning_game class
-* `incremental`:
-* `thoughts`:
-* `log_history`:
+* `incremental`: whether to generate the instructions incrementally in interaction with the environmental feedback
+* `thoughts`: whether the approach includes the generation of thoughts, i.e. whether the output includes thoughts that are separated from the actual instructions using the "think:" and "instruction:" separator tokens
+* `log_history`: whether to log the history at each interaction step in a file './temp_history.txt'; is mostly meant for debugging and gets overwritten at each run(!), only used if incremental=True
 
 ## Example Config Files
 

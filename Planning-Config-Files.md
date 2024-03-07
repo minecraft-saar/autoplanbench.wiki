@@ -47,12 +47,19 @@ llm_config: {
       "caching": str|null
    },
    "translate": {
-      
+      ...
    }
 }
 ```
 
 **run_config**
+```
+"run_config": {
+   "steps": int,
+   "break_limit": int,
+   "directory": str|path
+}
+```
 
 **paths**
 * `domain_dir`:

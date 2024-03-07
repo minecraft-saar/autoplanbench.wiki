@@ -61,11 +61,17 @@ llm_config: {
 }
 ```
 
+* `steps`: if `incremental` then `steps` specifies the max. number of iterations, i.e. the max. number of predictions the model is allowed to make 
+* `break_limit`: 
+    * if `incremental` is true planning is aborted if the planning LLM predicts break_limit non executable steps directly after each other (~ probably got stuck)
+    * if not `incremental` then `break_limit defines` how often the model is prompted to retry the generation of the complete plan (feedback mechanism for complete plans is still work in progress)
+* `directory`: name of the subdirectory of the OUTPUTDIR where all planning output files are saved; OUTPUTDIR is "output_files" and can be changed in utils.paths
+
 **paths**
 * `domain_dir`: path to the directory with all data for that specific domain (or experiment)
 * `domain_file`: optional; path to the .pddl domain file; defaults to [domain_dir]/domain.pddl
 * `domain_nl_file`: optional; path to the .json file with the NL domain encodings, defaults to [domain_dir]/domain_description.json
-* `instance_dir`: optional; path to the folder where (at least) the instances that should be processed are located; defaults to [domain_dir]/INST_FOLDER, where INST_FOLDER is "adapted_instances" and can be set in in utils.paths
+* `instance_dir`: optional; path to the folder where (at least) the instances that should be processed are located; defaults to [domain_dir]/INST_FOLDER, where INST_FOLDER is "adapted_instances" and can be changed in in utils.paths
 
 **feedback/observations**
 * `positive_feedback`
@@ -81,6 +87,9 @@ llm_config: {
 * `encoding_type`: 
     * optional, defaults to "automatic" 
     * usually set to the default value; can alternatively be set to "planbench" in order to work on the original files from Valmeekam et al. 2023 (due to small required implementation differences) 
+* `translation_neural`:
+* `incremental`:
+* `thoughts`:
 * `log_history`:
 
 ## Example Config Files

@@ -1,7 +1,7 @@
 There are different ways to generate the config files for running the LLM planning. <br>
 First, one of the two scripts below can be used to either set up the few-shot and config files or only the config files for different approaches. (See [Readme](https://github.com/minecraft-saar/autoplanbench#2-generate-planning-few-shot-examples-and-configurations) for more details on how to use them.)
-- `python run_setup_exp_files.py -d [domain_name] --ex-id [example_id] --llm [llm]``
-- `python configs/create_config.py -d [domain_name] --llm [llm]`
+* `python run_setup_exp_files.py -d [domain_name] --ex-id [example_id] --llm [llm]`
+* `python configs/create_config.py -d [domain_name] --llm [llm]`
 
 However, these scripts were originally created for the experiments for the AutoPlanBench paper and do not allow as much control over the configurations as writing the config files by hand. <br>
 Below, the different parameters and currently supported values are described. <br>
@@ -11,17 +11,17 @@ Below, the different parameters and currently supported values are described. <b
 Overall structure
 ```
 {
-  "llm_config": {
-    "plan": dict,
-    "translate": dict,
+  "llm_config": dict,
   "task_nums": list,
   "domain_dir": str|path,
   "domain_file": str|path,
   "domain_nl_file": str|path,
   "instance_dir": str|path,
   "planning_approach": str|path,
+  "encoding_type": str,
   "translation_neural": bool,
   "incremental": bool,
+  "thoughts": bool,
   "positive_feedback": str,
   "negative_feedback": str,
   "subgoal_feedback": bool,
@@ -32,8 +32,28 @@ Overall structure
 }
 ```
 
-### 
+**llm_config**
 
+**run_config**
+
+**paths**
+* `domain_dir`:
+* `domain_file`:
+* `domain_nl_file`:
+* `instance_dir`:
+
+**feedback/observations**
+* `positive_feedback`
+* `negative_feedback`:
+* `subgoal_feedback`: 
+* `provide_state`: 
+* `not_finished_feedback`:
+
+**others**
+* `task_nums`: 
+* `planning_approach`
+* `encoding_type`
+* `log_history`:
 
 ## Example Config Files
 

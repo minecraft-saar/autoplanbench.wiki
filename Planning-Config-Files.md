@@ -32,26 +32,6 @@ Overall structure
 }
 ```
 
-**llm_config**
-```
-llm_config: {
-   "plan": {
-      "model_name": str,
-      "model_path": str,
-      "examples_chat": bool,
-      "prompt_file": str,
-      "examples_file": str,
-      "temp": int,
-      "max_tokens": int,
-      "max_history": int,
-      "caching": str|null
-   },
-   "translate": {
-      ...
-   }
-}
-```
-
 **run_config**
 ```
 "run_config": {
@@ -108,6 +88,65 @@ This is only important for the incremental approaches as it defines what informa
 * `incremental`: whether to generate the instructions incrementally in interaction with the environmental feedback
 * `thoughts`: whether the approach includes the generation of thoughts, i.e. whether the output includes thoughts that are separated from the actual instructions using the "think:" and "instruction:" separator tokens
 * `log_history`: whether to log the history at each interaction step in a file './temp_history.txt'; is mostly meant for debugging and gets overwritten at each run(!), only used if incremental=True
+
+### llm_config
+
+Each "llm_config" dictionary needs to include both, the parameters for the LLM used for the planning ("plan") and the parameters for the LLM used for translating the output of the planning LLM to language accepted by the environment.
+
+
+```
+llm_config: {
+   "plan": {
+      "model_name": str,
+      "model_path": str,
+      "examples_chat": bool,
+      "prompt_file": str,
+      "examples_file": str,
+      "temp": int,
+      "max_tokens": int,
+      "max_history": int,
+      "caching": str|null
+   },
+   "translate": {
+      ...
+   }
+}
+```
+* `model_name`: set to "openai_chat" for using OpenAI LLM models via their API
+* `model_path`: name of the specific openai model to use 
+* `examples_chat`: whether few-shot examples should be presented in chat form (True) or as part of the system prompt (False)
+* `examples_file`: 
+    * leave out for the plan model 
+    * path to the .json file with few-shot examples for the translation model (examples for planning model are passed separately)
+* `prompt_file`: a jinja template for the prompt
+* `temp`: temperature for generation
+* `max_tokens`: 
+    * maximum number of generated tokens
+    * if number of tokens should not be limited then st to null
+* `max_history`: 
+    * the number of last interactions to keep in the dialogue history
+    * should be 0 if model_name == 'openai_comp'
+    * one interaction consists of a user message + model output
+    * e.g. if max_history == 4 then the dialogue history includes the system prompt, all - if any - few-shot examples and the last 4 user messages + responses
+    * f the complete history should be kept, it should be set to null
+* `caching`: (see below)
+    * if set to null then no caching will be used
+    * if not set or set to "default" then the cache will be created/used in the CACHE_DIR/[model_name]_[model_path] directory
+    * if set to some other string "XYZ" then the cache will be created/used in the CACHE_DIR/XYZ//[model_name]_[model_path] directory
+
+**Caching**
+If caching is not set to null and if the temperature is set to 0, a cache database will be created for each type of LLM model (i.e. separate ones for gpt-4, gpt-3.5-turbo, ...). Each time that one of the LLMs is prompted to generate a response, it gets first checked whether the model input (i.e. the system prompt + history + current message) has already been saved in the database. If yes, the previously generated response is retrieved instead of generating a new response. If not, the LLM generates a response that gets than saved in the database.
+
+
+**Support for other LLM models not from OpenAI**<br> 
+The code base contains also code for hugging-face models, in particular for 'vicuna' (see model_classes/vicuna_models.py(https://github.com/minecraft-saar/autoplanbench/blob/main/model_classes/vicuna_models.py)). However, this code was not tested thoroughly and might require revisions or revising other parts of the code to deal effectively with the other model types. 
+
+In order to use a model from hugging face, the path to the model should be specified as the `model_path` parameter. For the `model_name`, currently only 'vicuna' or 'vicuna-x-gpt' will be accepted by the create_llm_model function in model_classes/planning_game_models.py
+
+The following parameters can be added for these models to the config:
+* `cuda_n`: id of the gpu to use
+* `load_method`: '8bit' or '4bit' for applying compression for the inference; everything else will lead to loading the model as usual
+
 
 ## Example Config Files
 

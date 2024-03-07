@@ -101,7 +101,8 @@ This is only important for the incremental approaches as it defines what informa
 * `encoding_type`: 
     * optional, defaults to "automatic" 
     * usually set to the default value; can alternatively be set to "planbench" in order to work on the original files from Valmeekam et al. 2023 (due to small required implementation differences) 
-* `translation_neural`:
+* `translation_neural`: whether to use the LLM translation model (True) or another, rule based approach (False); 
+    * rule based approach is not implemented currently; needs to overwrite text_to_plan method of the planning_game class
 * `incremental`:
 * `thoughts`:
 * `log_history`:

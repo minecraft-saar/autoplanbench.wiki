@@ -73,12 +73,26 @@ llm_config: {
 * `domain_nl_file`: optional; path to the .json file with the NL domain encodings, defaults to [domain_dir]/domain_description.json
 * `instance_dir`: optional; path to the folder where (at least) the instances that should be processed are located; defaults to [domain_dir]/INST_FOLDER, where INST_FOLDER is "adapted_instances" and can be changed in in utils.paths
 
-**feedback/observations**
-* `positive_feedback`
-* `negative_feedback`:
+**feedback/observations**<br>
+This is only important for the incremental approaches as it defines what information is added to the context for the LLM after each action prediction.
+* `positive_feedback`: 
+    * (currently) supported values are 'full', 'success', 'next' (more can be added in create_complete_feedback function in planning_classes/planning_games.py 
+    * 'full': provides the full observation returned from environment as feedback if action was executable
+    * 'success': provides 'Done.' as feedback if executable
+    * 'next': provides 'Next.' as feedback if executable
+* `negative_feedback`: 
+    * same options as for `positive_feedback`
+    * 'full': provides the full observation returned from environment as feedback if action was not executable
+    * 'success': provides 'This does not work' as feedback if not executable
+    * 'next': provides 'Next.' as feedback if not executable
 * `subgoal_feedback`: 
-* `provide_state`: 
-* `not_finished_feedback`:
+    * currently not yet supported (overwrite adapt the update_goal_progress method of the planning game class to enable it)
+    * will be empty currently even if set to True
+    * whether to include feedback about having reached a subgoal 
+* `provide_state`: whether to provide the description of the current state as part of the feedback (i.e. after action execution if applicable)
+* `not_finished_feedback`: 
+    * if True: model gets feedback that / why goal is not reached yet when generating "You are finished" although not finished yet and can continue planning
+    * if False: if model generates "You are finished" and goal is not satisfied then game ends as not successful
 
 **others**
 * `task_nums`: list with the IDs of all instances from the instance_dir on which planning should be run (if one ID is included several times, the LLM planning will be run several times on that instance as well)

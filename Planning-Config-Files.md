@@ -36,7 +36,8 @@ Overall structure
 ```
 "run_config": {
    "steps": int,
-   "break_limit": int,
+   "break_limit": None|int,
+   "break_limit_reached_goal": None|int,
    "directory": str|path
 }
 ```
@@ -45,6 +46,9 @@ Overall structure
 * `break_limit`: 
     * if `incremental` is true planning is aborted if the planning LLM predicts break_limit non executable steps directly after each other (~ probably got stuck)
     * if not `incremental` then `break_limit defines` how often the model is prompted to retry the generation of the complete plan (feedback mechanism for complete plans is still work in progress)
+* `break_limit_reached_goal`:
+    * has no effect if `incremental` is False
+    * if `incremental` is true, planning is aborted if the goal state is fulfilled in more than `break_limit_reached_goal` intermediate states without the model recognizing that it has reached the goal
 * `directory`: name of the subdirectory of the OUTPUTDIR where all planning output files are saved; OUTPUTDIR is "output_files" and can be changed in utils.paths
 
 **paths**

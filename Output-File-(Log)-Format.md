@@ -51,6 +51,32 @@ If an OpenAI error occurs, the last line looks as follows:
 
 The rest of the log file looks as follows:
 
+```
+{"text": initial state, "type": "World state"}
+{"text": output P-LLM, "type": "Plan Model"}
+{"text": [list of all PDDL actions translated by the T-LLM or another approach], "type": "Translation Model"|"RuleBased"}
+{"text: PDDL action 1, "type": "Translation Model", "executable": true|false}
+{"text: PDDL action 2, "type": "Translation Model", "executable": true|false}
+...
+```
+As soon as the first non-executable action is listed, the rest is not included in the log file anymore. 
+
+ Next line afterwards:
+```
+{
+"success": true|false,
+"reached_goal": true|false,
+"executable": true|false,
+"n_steps": number of attempts to generate a plan,
+"step_reached_goal_first": ,
+"stopping_reason": "NA"
+"goal_fact_1": [true|false, "", "mandatory"].
+"goal_fact_2": ...
+}
+```
+Where `success`==True means that the goal is satisfied after executing the last action. `reached_goal` specifies whether the goal has been satisfied at any step during the generated action sequence and `step_reached_goal_first` states the first step in which the goal was reached (and "NA" if the goal was not reached at all). 
+
+Each goal fact is listed in this line, with a list as value where the first element that tells whether this goal fact is satisfied at the end of the execution or not. The other two elements can be ignored as they were included to be comparable to common text-based games.
 
 
 ## Format of output (log) files for interactive approaches
@@ -84,5 +110,3 @@ Possible stopping reasons are (in the order in which they are checked for):
 * "limit_not_executable": reached the defined limit for non-executable actions in a row (i.e. break_limit)
 * "limit_reached_goal": goal was satisfied in the specified number of intermediate steps (i.e. break_limit_reached_goal)
 * "step_limit": reached step limit 
-
-Each goal fact is listed in this line, with a list as value where the first element that tells whether this goal fact is satisfied at the end of the execution or not. The other two elements can be ignored as they were included to be comparable to common text-based games.

@@ -43,6 +43,7 @@ Overall structure
 ```
 
 * `steps`: if `incremental` then `steps` specifies the max. number of iterations, i.e. the max. number of predictions the model is allowed to make 
+    * if set to null, then the maximum number of steps is individually set for each problem to 2 * len(optimal_plan). This requires that there is a directory `gold_plans` in the specified `domain_dir` that contains optimal plans for all test instances
 * `break_limit`: 
     * if `incremental` is true planning is aborted if the planning LLM predicts break_limit non executable steps directly after each other (~ probably got stuck)
     * if not `incremental` then `break_limit defines` how often the model is prompted to retry the generation of the complete plan (feedback mechanism for complete plans is still work in progress)

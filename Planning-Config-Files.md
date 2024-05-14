@@ -61,7 +61,7 @@ Overall structure
 **feedback/observations**<br>
 This is only important for the incremental approaches as it defines what information is added to the context for the LLM after each action prediction.
 * `positive_feedback`: 
-    * (currently) supported values are 'full', 'success', 'next' (more can be added in create_complete_feedback function in planning_classes/planning_games.py 
+    * (currently) supported values are 'full', 'success', 'next', (and 'pddl') (more can be added in create_complete_feedback function in planning_classes/planning_games.py 
     * "full": provides the full observation returned from environment as feedback if action was executable
     * "success": provides "Done." as feedback if executable
     * "next": provides "Next." as feedback if executable

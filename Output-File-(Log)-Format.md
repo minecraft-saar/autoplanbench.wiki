@@ -44,7 +44,9 @@ If an OpenAI error occurs, the last line looks as follows:
 ```
 **Note**: 
 1. the output format has changed over the development of the code so depending on the version used, less information might be available in the first and last two lines.
-2. due to using caching, the measured time and number of tokens is different when running the same approach with exactly the same input for the first time and for all subsequent runs
+2. due to using caching, the measured time and number of tokens is different when running the same approach with exactly the same input for the first time and for all subsequent runs because
+   2.1 accessing the cache takes less time than inference
+   2.2 the token counts are based on the token counts returned by the OpenAI API, therefore both input tokens used to access the cache and output tokens obtained from the cache are not counted
 
 
 ## Format of output (log) files for non-interactive approaches

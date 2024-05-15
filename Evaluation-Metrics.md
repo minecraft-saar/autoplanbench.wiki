@@ -1,78 +1,107 @@
-## Evaluation Metrics Computed by the evaluation script
+# Evaluation Metrics Computed by the evaluation script
+
+
+## Important notes 
 
 Different meaning of "successful" / "successfully solved" for incremental and non-incremental approaches 
 * non incremental approaches: successful if the generated plan is executable and ends in the goal state; (if backprompting is used, then it is successful if any plan within the specified number of max. generated plans is successful)
 * incremental approaches: successful if the model generates a sequences of actions that reaches the goal (but can include wrong predictions) and it correctly predicts to have reached the goal 
 
-**n_instances**:
-* number of evaluated instances
 
-**n_solved_successfully**:<br>
-* number of successfully solved instances
+**Difference between "successful"/"successfully" and "correct"** <br>
+* non incremental approaches: 
+    * solved successfully if the generated plan is executable and ends in the goal state; (if backprompting is used, then it is successful if any plan within the specified number of max. generated plans is successful)
+    * solved correctly if the goal is reached at any time during plan execution
+* incremental approaches: 
+    * successful if the model generates a sequences of actions that reaches the goal (but can include mistakes) and it correctly predicts to have reached the goal when being in the goal state
+    * solved correctly if the goal is reached at any time during the interaction, no matter whether the LLM predicts to have reached the goal or not
 
-**n_solved_without_mistake**:<br>
-* number of instances solved without any mistake 
-* mistakes can be: action that is not executable and (in the incremental approaches) predicting to have reached the goal state when this is not the case
-* for non incremental approaches this is always equal to n_solved_successfully
 
-**n_reached_goal_without_stopping**:<br>
-* number of instances where the goal state is reached but the model did not predict to be finished, i.e. does not predict the plan end tag or "You are finshed" 
-* note: if the goal state is reached several times and at the end the model successfully predicts to be finished then these instances are not counted here
+**Types of "mistakes"**<br>
+* not executable action
+* goal state not reached
+* goal state reached but not recognized by the LLM (i.e. plan continues in non-interactive set-up or LLM does not predict to be finished in interactive set-up)
+* 
 
-**n_predicted_goal_erroneously**:<br>
-* number of instances where the model predicted to be in the goal state when it was not the case
-* 'NA' for non incremental approach
+**Note on results when using caching**<br>
+If caching is enabled and the evaluation values are computed based on output files from runs where the cache was actually used for the P-LLM then the following values are different from the values one would get based on the output file of the first run (i.e. where no relevant entries are in the cache yet): <br>
+* total_time: accessing cache is faster than inference using the API
+* all token counts: token counts are obtained based on the object returned by the API and hence are not available when using caching but will be Null
 
-**unsuccessful_bec_not_reached_goal**:<br>
-* number of instances that are executable / do not include mistakes but do not reach the goal state (at any point in time)
+## Output Format: summarized == False
 
-**unsuccessful_bec_not_recog_goal**:<br>
-* number of instances that are executable / do not include mistakes and reached the goal state at some point but did not stop there
+Comma-separated (,) table with one row per instance that was evaluated and the following columns:
 
-**unsuccessful_bec_not_executable**:<br>
-* number of instances that are not executable / where the first mistake is a non-executable action
+| column name                       | value non-interactive                                                                                                                                                                                     | value interactive                                                                                                                                     |
+|-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| task_ids                          | id of the task                                                                                                                                                                                            | id of the task                                                                                                                                        |
+| instance_names                    | name of the instance (i.e. file name without ending)                                                                                                                                                      | name of the instance                                                                                                                                  |
+| solved_successfully               | whether the goal state was reached after the last predicted action                                                                                                                                        | whether the goal state was reached after the last predicted action **and** the P-LLM correctly predicts to be done                                    |
+| reached_goal                      | whether the goals state was reached at any point during plan execution                                                                                                                                    | whether the goals state was reached at any point in the interaction                                                                                   |
+| n_mistakes                        | 0 if solved_successfully else 1                                                                                                                                                                           | number of mistakes made                                                                                                                               |
+| solved_without_mistake            | NA                                                                                                                                                                                                        | whether the task was solved without mistakes                                                                                                          |
+| reached_goal_without_stopping     | whether the goal state was reached after any action that is not the last action                                                                                                                           | whether the goal state was reached after an action and the LLM did not predict to stop                                                                |
+| predicted_goal_erroneously        | NA                                                                                                                                                                                                        | whether the P-LLM predicted to be done when goal was not satisfied                                                                                    |
+| unsuccessful_bec_not_reached_goal | True if all actions are executable but goal is never reached                                                                                                                                              | True if all predicted actions are executable but goal is never reached                                                                                |
+| unsuccessful_bec_not_recog_goal   | True if reached_goal_without_stoppings is True and solved_successfully  is False                                                                                                                          | True if n_mistakes is 0 and reached_goal is True but solved_successfully is False                                                                     |
+| unsuccessful_bec_not_executable   | True if solved_successfully is False and any non-executable action was predicted                                                                                                                          | True if solved_successfully is False and the first mistake was the prediction of an non-executable action                                             |
+| look_arounds                      | NA                                                                                                                                                                                                        | number of times the P-LLM asked to look around                                                                                                        |
+| look_arounds_after_mistake        | NA                                                                                                                                                                                                        | number of times the P-LLM asked to look around immediately after a mistake                                                                            |
+| interaction_length                | number of generated plans (attempts)                                                                                                                                                                      | number of predictions of the P-LLM                                                                                                                    |
+| successful_plan_length            | length of the predicted plan if solved_successfully is True, else -1                                                                                                                                      | length of executable actions in the predicted plan if solved_successfully is True, else -1                                                            |
+| correct_plan_length               | length of the predicted plan until the goal is reached if reached_goal is True, else -1  (i.e. can be shorter than the length of the overall predicted plan if goal was reached at an intermediate point) | length of the executable actions in the predicted plan until the goal is reached if reached_goal is True                                              |
+| successful_interaction_length     | interaction_length is solved_successfully is True else -1                                                                                                                                                 | interaction_length is solved_successfully is True else -1                                                                                             |
+| optimal_plan_length               | Plan length of the optimal plan                                                                                                                                                                           | Plan length of the optimal plan                                                                                                                       |
+| factor_plan_length                | `successful_plan_length / optimal_plan_length` if solved_successfully is True else -1                                                                                                                     | `successful_plan_length / optimal_plan_length` if solved_successfully is True else -1                                                                 |
+| factor_plan_length_correct        | `correct_plan_length / optimal_plan_length` if reached_goal is True, else -1                                                                                                                              | `correct_plan_length / optimal_plan_length` if reached_goal is True, else -1                                                                          |
+| reached_step_limit_wo_mistake     | NA                                                                                                                                                                                                        | True if the goals was not reached and no mistake was made until reaching the step limit                                                               |
+| reached_step_limit                | NA                                                                                                                                                                                                        | True if not solved_successfully until reaching the step limit                                                                                         |
+| reached_break_limit               | NA                                                                                                                                                                                                        | True if not solved_successfully and the break limit (of successive unexecutable actions) was reached                                                  |
+| stopping_reason                   | stopping reason from output file (or NA if not included in the output)                                                                                                                                    | the reason why the interaction stopped. Can be: 'step_limit', 'success', 'limit_reached_goal', 'limit_not_executable', 'reached_token_limit', 'error' |
+| step_reached_goal                 | step at which the goal was reached the first time (e.g. if goal is satisfied after executing the third action then 3); -1 if reached_goal is False                                                        | step at which the goal was reached the first time (e.g. if goal is satisfied after executing the third action then 3); -1 if reached_goal is False    |
+| total_time                        | measured run time (**Note**: not very reliable due to using the API)                                                                                                                                      | measured run time (**Note**: not very reliable due to using the API)                                                                                  |
+| total_input_tokens                | number of input tokens to the P-LLM                                                                                                                                                                       | total number of tokens that were passed to the P-LLM in the complete interaction                                                                      |
+| total_output_tokens               | number of output tokens generated by the P-LLM                                                                                                                                                            | total number of tokens that the P-LLM generated in the complete interaction                                                                           |
+| total_tokens                      | `total_input_tokens + total_output_tokens`                                                                                                                                                                | `total_input_tokens + total_output_tokens`                                                                                                            |
+| max_input_tokens                  | max. number of input tokens from one call to the P-LLM                                                                                                                                                    | max. number of input tokens passed to the P-LLM at once                                                                                               |
+| max_output_tokens                 | max. number of output tokens generated for one call to the P-LLM                                                                                                                                          | max. number of output tokens generated by the P-LLM at once                                                                                           |
+| max_tokens                        | `max_input_tokens + max_output_tokens`                                                                                                                                                                    | `max_input_tokens + max_output_tokens`                                                                                                                |
 
-**n_look_arounds**:<br>
-* number of "look_around" actions
-* 'NA' for non incremental approach
 
-**n_look_arounds_after_mistakes**:<br>
-* number of "look_around" actions that occur directly after a prediction mistake (i.e. non executable action or wrong finished prediction)
-* 'NA' for non incremental approach
+## Output Format: summarized == True
 
-**avg_interaction_length**:<br>
-* average of the lengths of the interactions:
-* incremental approaches: length of interaction = number of actions predicted by the model, counting also the "You are finished" output
-* non incremental approach: length of the interaction = number of complete plans (i.e. back prompting attempts) generated by the model
+Comma separated table with 2-columns where the first column gives the evaluation criterion and the second column the averaged or summed up value
 
-**avg_optimal_plan_length**:<br>
-* average over the lengths of the (optimal) gold plans (**Note**: if the provided gold plans are not optimal, this is of course also not the optimal average length)
+| value first column                   | value 2nd column non-interactive                                                       | value 2nd column interactive                                                                      |
+|--------------------------------------|----------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| Source                               | path to the folder with the summarized outputs                                         | path to the folder with the summarized outputs                                                    |
+| n_instances                          | number of instances                                                                    | number of instances                                                                               |
+| n_solved_successfully                | count of instances where solved_successfully is True                                   | count of instances where solved_successfully is True                                              |
+| n_solved_correctly                   | count of instances where reached_goal is True                                          | count of instances where reached_goal is True                                                     |
+| accuracy                             | `n_solved_successfully / n_instances`                                                  | `n_solved_successfully / n_instances`                                                             |
+| accuracy_correct                     | `n_solved_correctly / n_instances`                                                     | `n_solved_correctly / n_instances`                                                                |
+| n_solved_without_mistake             | count of successfully solved instances without a mistake                               | count of successfully solved instances without a mistake                                          |
+| accuracy_no_mistakes                 | `n_solved_without_mistake / n_instances`                                               | `n_solved_without_mistake / n_instances`                                                          |
+| avg_factor_plan_length               | average over the factor_plan_length of all instances where solved_successfully is True | average over the factor_plan_length of all instances where solved_successfully is True            |
+| avg_factor_plan_length_correct       | average over the factor_plan_length of all instances where reached_goal is True        | average over the factor_plan_length of all instances where reached_goal is True                   |
+| n_reached_goal_without_stopping      | count of instances where goal was reached but not recognized by the LLM                | count of instances where goal was reached but not recognized by the LLM                           |
+| n_predicted_goal_erroneously         | NA                                                                                     | count of instances where LLM erroneously predicted to have reached the goal                       |
+| unsuccessful_bec_not_reached_goal    | count of instances where unsuccessful_bec_not_reached_goal is True                     | count of instances where unsuccessful_bec_not_reached_goal is True                                |
+| unsuccessful_bec_not_executable      | count of instances where unsuccessful_bec_not_executable is True                       | count of instances where unsuccessful_bec_not_executable is True                                  |
+| unsuccessful_bec_not_recog_goal      | count of instances where unsuccessful_bec_not_recog_goal is True                       | count of instances where unsuccessful_bec_not_recog_goal is True                                  |
+| n_look_arounds                       | NA                                                                                     | count of predicted look arounds                                                                   |
+| n_look_arounds_after_mistakes        | NA                                                                                     | count of predicted look arounds immediately after a mistake                                       |
+| avg_interaction_length               | average of interaction_length over all instances                                       | average of interaction_length over all instances                                                  |
+| avg_optimal_plan_length              | average of optimal_plan_length over all instances                                      | average of optimal_plan_length over all instances                                                 |
+| avg_length_successful_interactions   | average over successful_interaction_length ignoring values of -1                       | average over successful_interaction_length ignoring values of -1                                  |
+| avg_length_unsuccessful_interactions | average over interaction_length of all instances not solved successfully               | average over interaction_length of all instances not solved successfully                          |
+| n_reached_step_limit_wo_mistake      | NA                                                                                     | count of instances where step limit was reached without any mistake being made before             |
+| n_reached_step_limit                 | NA                                                                                     | count of instances where step limit was reached                                                   |
+| n_reached_break_limit                |                                                                                        | count of instances where the break limit (i.e. of consecutive non-executable actions) was reached |
+| avg_length_executable_plans          | NA                                                                                     |                                                                                                   |
+| successful_tasks                     | list of IDs of successfully solved instances                                           | list of IDs of successfully solved instances                                                      |
+| successful_tasks_without_mistakes    | list of IDs of instances solved successfully without mistake                           | list of IDs of instances solved successfully without mistake                                      |
+| unsuccessful_tasks                   | list of not successfully solved instances                                              | list of not successfully solved instances                                                         |
+| successful_tasks_with_mistakes       | list of IDs of successfully solved instances with mistakes made                        | list of IDs of successfully solved instances with mistakes made                                   |
+| correct_tasks                        | list with IDs of correctly solved instances                                            | list with IDs of correctly solved instances                                                       |
 
-**avg_length_successful_interactions**:<br>
-* average of the lengths of the interactions that are successful
-
-**avg_length_unsuccessful_interactions**:<br>
-* average of the lengths of the interactions that are not successful
-
-**avg_length_executable_plans**:<br>
-* average of the lengths of the actual plans, i.e. average over the lengths of all successful plans
-* in the non incremental approach: actual plan length = number of actions in the successful plans
-* in the incremental approach:a ctual plan length = number of executable actions in the successful interactions (excluding look around and "finished")
-
-**avg_factor_plan_length**:<br>
-* for each of the instances the factor of the predicted plan length compared to the gold plan length is computed by dividing the length of the actual plan (see above) by the length of the gold plan
-* factor gets averaged over all instances
-
-**successful_tasks**:<br>
-* list of the problem IDs of the instances that are solved successfully
-
-**unsuccessful_tasks**:<br>
-* list of the problem IDs of instances that are not solved successfully
-
-**successful_tasks_without_mistakes**:<br>
-* list of the problem IDs of the instances that are solved successfully without any mistake 
-* for the non incremental approach this is always equal to the successful_tasks
-
-**successful_tasks_with_mistakes**:<br>
-* list of the problem IDs of instances that are solved successfully but include any kind of mistake
-* for non incremental approach this is not possible

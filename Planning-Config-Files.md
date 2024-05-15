@@ -141,12 +141,12 @@ llm_config: {
     * if not set or set to "default" then the cache will be created/used in the CACHE_DIR/[model_name]_[model_path] directory
     * if set to some other string "XYZ" then the cache will be created/used in the CACHE_DIR/XYZ//[model_name]_[model_path] directory
 
-**Caching**
+**Caching**<br>
 If caching is not set to null and if the temperature is set to 0, a cache database will be created for each type of LLM model (i.e. separate ones for gpt-4, gpt-3.5-turbo, ...). Each time that one of the LLMs is prompted to generate a response, it gets first checked whether the model input (i.e. the system prompt + history + current message) has already been saved in the database. If yes, the previously generated response is retrieved instead of generating a new response. If not, the LLM generates a response that gets than saved in the database.
 
 
 **Support for other LLM models not from OpenAI**<br> 
-The code base contains also code for hugging-face models, in particular for 'vicuna' (see model_classes/vicuna_models.py(https://github.com/minecraft-saar/autoplanbench/blob/main/model_classes/vicuna_models.py)). However, this code was not tested thoroughly and might require revisions or revising other parts of the code to deal effectively with the other model types. 
+The code base contains also code for hugging-face models, in particular for 'vicuna' (see model_classes/vicuna_models.py(https://github.com/minecraft-saar/autoplanbench/blob/main/model_classes/vicuna_models.py)). However, this code was not tested thoroughly and might require revisions or revising other parts of the code to deal effectively with the other model types and current versions of the required libraries. See [here](https://github.com/minecraft-saar/autoplanbench/wiki/Adding-support-for-additional-LLM-types) for an explanation about how to add support for other models.  
 
 In order to use a model from hugging face, the path to the model should be specified as the `model_path` parameter. For the `model_name`, currently only 'vicuna' or 'vicuna-x-gpt' will be accepted by the create_llm_model function in model_classes/planning_game_models.py
 

@@ -140,6 +140,7 @@ llm_config: {
     * if set to null then no caching will be used
     * if not set or set to "default" then the cache will be created/used in the CACHE_DIR/[model_name]_[model_path] directory
     * if set to some other string "XYZ" then the cache will be created/used in the CACHE_DIR/XYZ//[model_name]_[model_path] directory
+* `seed`: set a seed value (does not guarantee deterministic outputs for openai models: [https://platform.openai.com/docs/api-reference/chat/create](https://platform.openai.com/docs/api-reference/chat/create)
 
 **Caching**<br>
 If caching is not set to null and if the temperature is set to 0, a cache database will be created for each type of LLM model (i.e. separate ones for gpt-4, gpt-3.5-turbo, ...). Each time that one of the LLMs is prompted to generate a response, it gets first checked whether the model input (i.e. the system prompt + history + current message) has already been saved in the database. If yes, the previously generated response is retrieved instead of generating a new response. If not, the LLM generates a response that gets than saved in the database.

@@ -1,32 +1,33 @@
 # Evaluation Metrics Computed by the evaluation script
 
-
 ## Important notes 
 
-Different meaning of "successful" / "successfully solved" for incremental and non-incremental approaches 
-* non incremental approaches: successful if the generated plan is executable and ends in the goal state; (if backprompting is used, then it is successful if any plan within the specified number of max. generated plans is successful)
-* incremental approaches: successful if the model generates a sequences of actions that reaches the goal (but can include wrong predictions) and it correctly predicts to have reached the goal 
+There are different meaning of "successful" / "successfully solved" for incremental and non-incremental approaches 
 
+- non incremental approaches: successful if the generated plan is executable and ends in the goal state; (if backprompting is used, then it is successful if any plan within the specified number of max. generated plans is successful)
+- incremental approaches: successful if the model generates a sequences of actions that reaches the goal (but can include wrong predictions) and it correctly predicts to have reached the goal 
 
-**Difference between "successful"/"successfully" and "correct"** <br>
-* non incremental approaches: 
-    * solved successfully if the generated plan is executable and ends in the goal state; (if backprompting is used, then it is successful if any plan within the specified number of max. generated plans is successful)
-    * solved correctly if the goal is reached at any time during plan execution
-* incremental approaches: 
-    * successful if the model generates a sequences of actions that reaches the goal (but can include mistakes) and it correctly predicts to have reached the goal when being in the goal state
-    * solved correctly if the goal is reached at any time during the interaction, no matter whether the LLM predicts to have reached the goal or not
+#### Difference between "successful"/"successfully" and "correct"
 
+- non incremental approaches: 
+  + solved successfully if the generated plan is executable and ends in the goal state; (if backprompting is used, then it is successful if any plan within the specified number of max. generated plans is successful)
+  + solved correctly if the goal is reached at any time during plan execution
+- incremental approaches: 
+  + successful if the model generates a sequences of actions that reaches the goal (but can include mistakes) and it correctly predicts to have reached the goal when being in the goal state
+  + solved correctly if the goal is reached at any time during the interaction, no matter whether the LLM predicts to have reached the goal or not
 
-**Types of "mistakes"**<br>
-* not executable action
-* goal state not reached
-* goal state reached but not recognized by the LLM (i.e. plan continues in non-interactive set-up or LLM does not predict to be finished in interactive set-up)
-* 
+#### Types of "mistakes"
 
-**Note on results when using caching**<br>
+- not executable action
+- goal state not reached
+- goal state reached but not recognized by the LLM (i.e. plan continues in non-interactive set-up or LLM does not predict to be finished in interactive set-up)
+
+#### Note on results when using caching
+
 If caching is enabled and the evaluation values are computed based on output files from runs where the cache was actually used for the P-LLM then the following values are different from the values one would get based on the output file of the first run (i.e. where no relevant entries are in the cache yet): <br>
-* total_time: accessing cache is faster than inference using the API
-* all token counts: token counts are obtained based on the object returned by the API and hence are not available when using caching but will be Null
+
+- total_time: accessing cache is faster than inference using the API
+- all token counts: token counts are obtained based on the object returned by the API and hence are not available when using caching but will be Null
 
 ## Output Format: summarized == False
 
@@ -36,7 +37,7 @@ Comma-separated (,) table with one row per instance that was evaluated and the f
 |-----------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
 | task_ids                          | id of the task                                                                                                                                                                                            | id of the task                                                                                                                                        |
 | instance_names                    | name of the instance (i.e. file name without ending)                                                                                                                                                      | name of the instance                                                                                                                                  |
-| solved_successfully               | whether the goal state was reached after the last predicted action                                                                                                                                        | whether the goal state was reached after the last predicted action **and** the P-LLM correctly predicts to be done                                    |
+| solved_successfully               | whether the goal state was reached after the last predicted action                                                                                                                                        | whether the goal state was reached after the last predicted action #### and*- the P-LLM correctly predicts to be done                                    |
 | reached_goal                      | whether the goals state was reached at any point during plan execution                                                                                                                                    | whether the goals state was reached at any point in the interaction                                                                                   |
 | n_mistakes                        | 0 if solved_successfully else 1                                                                                                                                                                           | number of mistakes made                                                                                                                               |
 | solved_without_mistake            | NA                                                                                                                                                                                                        | whether the task was solved without mistakes                                                                                                          |
@@ -59,7 +60,7 @@ Comma-separated (,) table with one row per instance that was evaluated and the f
 | reached_break_limit               | NA                                                                                                                                                                                                        | True if not solved_successfully and the break limit (of successive unexecutable actions) was reached                                                  |
 | stopping_reason                   | stopping reason from output file (or NA if not included in the output)                                                                                                                                    | the reason why the interaction stopped. Can be: 'step_limit', 'success', 'limit_reached_goal', 'limit_not_executable', 'reached_token_limit', 'error' |
 | step_reached_goal                 | step at which the goal was reached the first time (e.g. if goal is satisfied after executing the third action then 3); -1 if reached_goal is False                                                        | step at which the goal was reached the first time (e.g. if goal is satisfied after executing the third action then 3); -1 if reached_goal is False    |
-| total_time                        | measured run time (**Note**: not very reliable due to using the API)                                                                                                                                      | measured run time (**Note**: not very reliable due to using the API)                                                                                  |
+| total_time                        | measured run time (#### Note#### : not very reliable due to using the API)                                                                                                                                      | measured run time (#### Note#### : not very reliable due to using the API)                                                                                  |
 | total_input_tokens                | number of input tokens to the P-LLM                                                                                                                                                                       | total number of tokens that were passed to the P-LLM in the complete interaction                                                                      |
 | total_output_tokens               | number of output tokens generated by the P-LLM                                                                                                                                                            | total number of tokens that the P-LLM generated in the complete interaction                                                                           |
 | total_tokens                      | `total_input_tokens + total_output_tokens`                                                                                                                                                                | `total_input_tokens + total_output_tokens`                                                                                                            |

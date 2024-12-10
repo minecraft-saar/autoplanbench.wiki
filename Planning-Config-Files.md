@@ -72,13 +72,12 @@ This is only important for the incremental approaches as it defines what informa
     * "full": provides the full observation returned from environment as feedback if action was executable
     * "success": provides "Done." as feedback if executable
     * "next": provides "Next." as feedback if executable
-    * "pddl": when running on PDDL input (other versions except for "full" are also possible then). provides "Action was successfully executed."
+executed."
 - `negative_feedback`: 
     * same options as for `positive_feedback`
     * "full": provides the full observation returned from environment as feedback if action was not executable
     * "success": provides "This does not work" as feedback if not executable
     * "next": provides "Next." as feedback if not executable
-    * "pddl": when running on PDDL input (other versions except for "full" are also possible then). provides 'The action is not applicable in the current state.'
 - `subgoal_feedback`: 
     * currently not yet supported (overwrite adapt the update_goal_progress method of the planning game class to enable it)
     * will be empty currently even if set to True

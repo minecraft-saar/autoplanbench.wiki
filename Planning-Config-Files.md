@@ -1,6 +1,8 @@
 There are different ways to generate the config files for running the LLM planning.
 When running `run.py` or `generate_steps.py`, these files are generated automatically.
 
+The [templates folder](https://github.com/minecraft-saar/autoplanbench/tree/main/configs/templates) contains on config template for each of the supported action choice mechanisms. These are the templates based on which the config files get generated. 
+
 For greater control, these files can also be created by hand.
 
 ## Parameters to specify in the config files
@@ -160,19 +162,6 @@ The following parameters can be added for these models to the config:
 - `cuda_n`: id of the gpu to use
 - `load_method`: '8bit' or '4bit' for applying compression for the inference; everything else will lead to loading the model as usual
 
-## Example Config Files
-
-### Example Config File for non-interactive Approaches
-
-```
-
-```
-
-### Example Config file for interactive approaches
-
-```
-
-```
 
 
 

@@ -130,11 +130,11 @@ In order to generate the configuration files for all 5 implemented approaches fo
 * `config`: Path to the planning configuration file
 * `example_id`: ID fo the few-shot example to use. Will be selected from the few-shot example directory of the specific approach; For example, if the approach is 'basic' and example_id is X then the few-shot example is read from the file DATA_DIR/domain_name/few_shot_examples_basic/basic_examples_instance-X.json
 
-The format of the generated output files is explained in the [Wiki: Output File Format](https://github.com/coli-saar/autoplanbench/wiki/Output-File-Format)
+The format of the generated output files is explained in the [Wiki: Output File Format](https://github.com/minecraft-saar/autoplanbench/wiki/Output-File-(Log)-Format)
 
 
 ### 4. Evaluation
-See the [Evaluation Readme](https://github.com/coli-saar/autoplanbench/blob/main/evaluation/README.md#evaluation).
+See the [Evaluation Readme](https://github.com/minecraft-saar/autoplanbench/wiki/Evaluation-Readme).
 
 
 ### 5. Additional Functionalities

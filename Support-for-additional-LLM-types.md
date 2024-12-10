@@ -2,12 +2,12 @@
 
 Currently, the code base supports OpenAI chat models in the first place but support for additional LLMs can be added by <br>
 
-1. defining new sub-classes of the [abstract LLMModel class](https://github.com/coli-saar/autoplanbench/blob/main/model_classes/llm_models.py)
-2. extending the create_llm_model function in [planning_game_models.py](https://github.com/coli-saar/autoplanbench/blob/main/model_classes/planning_game_models.py)
+1. defining new sub-classes of the [abstract LLMModel class](https://github.com/minecraft-saar/autoplanbench/blob/main/model_classes/llm_models.py)
+2. extending the create_llm_model function in [planning_game_models.py](https://github.com/minecraft-saar/autoplanbench/blob/main/model_classes/planning_game_models.py)
 
 #### Defining a new class
 
-The classes for the openai chat and completion models in [openai_models.py](https://github.com/coli-saar/autoplanbench/blob/main/model_classes/openai_models.py) illustrate how the class for an LLM to be used as P-LLM, T-LLM or for the NL description generation can look like <br>
+The classes for the openai chat and completion models in [openai_models.py](https://github.com/minecraft-saar/autoplanbench/blob/main/model_classes/openai_models.py) illustrate how the class for an LLM to be used as P-LLM, T-LLM or for the NL description generation can look like <br>
 Additionally, there is a class for vicuna-like models implemented. Note, that this class had been implemented at the very beginning of this project and was not updated anymore. It is mostly kept in the repository in order to serve as an example of how a class for an LLM from huggingface can look like but likely requires some updates before it can be used (e.g. adapt to newer package versions)
 
 #### Extending create_llm_model

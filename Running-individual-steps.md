@@ -143,11 +143,11 @@ See the [Evaluation Readme](https://github.com/minecraft-saar/autoplanbench/wiki
 
 Functions to save human readable versions of the NL domain description, a specific few-shot example or a NL description of a specific PDDL problem
 
-`python utils/run_save_descriptions.py --type domain -o [output_path] --d-nl [nl_domain] -t [template_file]`
+`python utils/run_save_descriptions.py --type domain --out [output_path] --d-nl [nl_domain] -t [template_file]`
 
-`python utils/run_save_descriptions.py --type example -o [output_path] -e [example_path]`
+`python utils/run_save_descriptions.py --type example --out [output_path] -e [example_path]`
 
-`python utils/run_save_descriptions.py --type instance -o [output_path] --d-nl [nl_domain] -d [pddl_domain] -p [pddl_problem]`
+`python utils/run_save_descriptions.py --type instance --out [output_path] --d-nl [nl_domain] -d [pddl_domain] --prob [pddl_problem] --plan [pddl_plan] --out-plan [output_path_plan]`
 
 * `output_path`: path to the output file
 * `nl_domain`: path to the .json file with the generated nl descriptions
@@ -155,6 +155,8 @@ Functions to save human readable versions of the NL domain description, a specif
 * `example_path`: path to the few-shot example file 
 * `pddl_domain`: path to the pddl domain file
 * `pddl_problem`: path to the pddl problem file for which the NL descriptions is generated
+* `pddl_plan`: optional; if provided also generates NL plan
+* `output_path_plan`: path for output file if plan is converted
 
 **Saving the prompts**<br>
 In order to save the P-LLM and T-LLM prompt for a specific problem instance in a separate file run: <br>

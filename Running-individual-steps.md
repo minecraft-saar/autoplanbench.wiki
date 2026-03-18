@@ -137,28 +137,29 @@ The format of the generated output files is explained in the [Wiki: Output File 
 See the [Evaluation Readme](https://github.com/minecraft-saar/autoplanbench/wiki/Evaluation-Readme).
 
 
-### 5. Additional Functionalities
+### 5. Generating and saving only NL descriptions
 
-**Saving NL descriptions**<br>
+Functions to generate the NL domain description, NL descriptions of a specific PDDL problem or a plan
 
-Functions to save human readable versions of the NL domain description, a specific few-shot example or a NL description of a specific PDDL problem
+Run the domain setup as explained in the ReadMe then use the following functions to generate the NL descriptions: 
 
 `python utils/run_save_descriptions.py --type domain --out [output_path] --d-nl [nl_domain] -t [template_file]`
 
-`python utils/run_save_descriptions.py --type example --out [output_path] -e [example_path]`
-
 `python utils/run_save_descriptions.py --type instance --out [output_path] --d-nl [nl_domain] -d [pddl_domain] --prob [pddl_problem] --plan [pddl_plan] --out-plan [output_path_plan]`
 
+* `type`: "domain" if NL description for the domain and "instance" if the domain description for a problem (and plan) should be created
 * `output_path`: path to the output file
 * `nl_domain`: path to the .json file with the generated nl descriptions
-* `template_file`: file to the jinja template for the domain description, defaults to utils.paths.DOMAIN_DESCRIPTION_TEMPLATE
-* `example_path`: path to the few-shot example file 
+* `template_file`: file to the jinja template for the domain description, defaults to _utils.paths.DOMAIN_DESCRIPTION_TEMPLATE_
 * `pddl_domain`: path to the pddl domain file
 * `pddl_problem`: path to the pddl problem file for which the NL descriptions is generated
 * `pddl_plan`: optional; if provided also generates NL plan
 * `output_path_plan`: path for output file if plan is converted
 
-**Saving the prompts**<br>
+
+### 6. Additional Functionalities
+
+**Saving the prompts separately**<br>
 In order to save the P-LLM and T-LLM prompt for a specific problem instance in a separate file run: <br>
 `python save_prompts.py --config [config] --few-shot-id [example_id] --pl-out --tr-out`<br>
 where `config` and `few-shot-id` are as described above and `pl-out` and `tr_out` are the paths to the file where the P-LLM and the T-LLM prompt gets saved respectively.
